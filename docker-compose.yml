@@ -1,0 +1,23 @@
+services:
+  kirana-agent:
+    build: .
+    container_name: kirana-agent
+    ports:
+      - "3000:3000"
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - kirana_data:/app/data
+    restart: unless-stopped
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+volumes:
+  kirana_data:

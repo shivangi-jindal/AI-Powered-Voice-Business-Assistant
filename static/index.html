@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <title>Kirana Voice · Voice Home</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { leaf: { 50:'#eff8f1',100:'#d8eedc',500:'#26844f',600:'#1e7042',700:'#195c38',900:'#153d2a' } }, boxShadow: { soft:'0 14px 38px rgba(25,70,43,.07)' } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family:'DM Sans',sans-serif; }
+    h1,h2,h3,.display { font-family:'Manrope',sans-serif; }
+    .scrollbar-thin { scrollbar-width:thin;scrollbar-color:#dce5dc transparent }
+    .scrollbar-thin::-webkit-scrollbar { width:6px;height:8px }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background:#dce5dc;border-radius:8px }
+    .mic-live { animation:micPulse 1.25s ease-out infinite; }
+    @keyframes micPulse { 0%{box-shadow:0 0 0 0 rgba(239,68,68,.32)} 100%{box-shadow:0 0 0 15px rgba(239,68,68,0)} }
+    .home-mic-ring { animation:idleHalo 2.8s ease-in-out infinite;box-shadow:0 0 0 12px rgba(38,132,79,.08),0 20px 55px rgba(25,92,56,.22) }
+    .home-mic-ring.mic-live { animation:micPulse 1.25s ease-out infinite;box-shadow:0 0 0 12px rgba(239,68,68,.1),0 20px 55px rgba(190,24,93,.2) }
+    @keyframes idleHalo { 0%,100%{transform:scale(1)}50%{transform:scale(1.035)} }
+    .nav-link { flex:none;border-radius:10px;padding:8px 12px;color:#647269;font-size:11px;font-weight:700;white-space:nowrap;transition:background .15s,color .15s }
+    .nav-link:hover { background:#edf5ef;color:#195c38 }
+    .nav-link.nav-active { background:#e7f3e9;color:#195c38 }
+    .filter-pill { flex:none;border-radius:999px;padding:6px 10px;background:#f1f5f2;color:#647269;font-size:10px;font-weight:700;white-space:nowrap }
+    .filter-pill:hover,.filter-pill.filter-active { background:#e4f2e8;color:#195c38 }
+  </style>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="min-h-screen bg-[#f7f8f5] text-slate-800 antialiased">
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-[#f7f8f5]/95 shadow-sm backdrop-blur-xl">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div class="flex min-h-[62px] items-center justify-between gap-3">
+        <a href="/" data-nav class="flex shrink-0 items-center gap-2.5" aria-label="Kirana Voice dashboard">
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-leaf-700 text-lg font-extrabold text-white">क</span>
+          <span><span class="block display text-sm font-extrabold tracking-tight text-slate-900">Kirana Voice</span><span class="hidden text-[10px] text-slate-500 sm:block">Shop management</span></span>
+        </a>
+        <div id="status-banner" class="flex min-w-0 flex-wrap justify-end gap-x-3 gap-y-1 text-[10px] font-semibold text-slate-600" aria-live="polite"><span>Checking services…</span></div>
+      </div>
+      <nav class="scrollbar-thin flex items-center gap-1 overflow-x-auto border-t border-slate-200/70 py-2" aria-label="Business modules">
+        <a href="/" data-nav data-page="voice" class="nav-link">Voice Home</a>
+        <a href="/dashboard" data-nav data-page="dashboard" class="nav-link">Dashboard</a>
+        <a href="/sales" data-nav data-page="sales" class="nav-link">Daily Sales</a>
+        <a href="/ledger" data-nav data-page="ledger" class="nav-link">Customer Ledger</a>
+        <a href="/wholesalers" data-nav data-page="wholesalers" class="nav-link">Wholesaler Purchases</a>
+        <a href="/expenses" data-nav data-page="expenses" class="nav-link">Shop Expenses</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="page-content" class="mx-auto min-h-[65vh] max-w-[1440px] px-4 py-7 sm:px-6 lg:px-8" aria-live="polite"></main>
+  <footer class="mx-auto max-w-[1440px] px-4 pb-8 text-center text-[11px] text-slate-400 sm:px-6 lg:px-8">Kirana Voice · Shop management made simple</footer>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
