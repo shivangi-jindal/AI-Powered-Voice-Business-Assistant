@@ -1,1 +1,0 @@
-{"name":"dukaan-dost","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite --host 0.0.0.0","build":"tsc -b && vite build"},"dependencies":{"@vitejs/plugin-react":"latest","vite":"latest","typescript":"latest","react":"latest","react-dom":"latest","lucide-react":"^0.468.0"},"devDependencies":{"@types/react":"^19.0.0","@types/react-dom":"^19.0.0"}}
